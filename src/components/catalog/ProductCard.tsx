@@ -18,18 +18,14 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <li className="flex flex-col overflow-hidden rounded-3xl border border-[#f4f7f8] bg-white font-ui shadow-[0_1px_2px_#0000000a]">
-      <div className="relative flex h-[236px] items-center justify-center bg-[#fafafb]">
-        {image ? (
-          <Image
-            src={image}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 376px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover object-top-right"
-          />
-        ) : (
-          <category.icon aria-hidden className="size-12 text-gray-300" />
-        )}
+      <div className="relative h-[236px] bg-[#fafafb]">
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 376px, (min-width: 640px) 50vw, 100vw"
+          className="object-cover"
+        />
         <p className="absolute top-4 right-4 flex h-[29px] items-center rounded-xl bg-white px-[15px] text-[10px] font-bold tracking-[1px] text-[#eb050c] uppercase">
           {category.badge}
         </p>

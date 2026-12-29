@@ -1,13 +1,16 @@
 import type { StaticImageData } from "next/image";
-import brakes from "../../public/images/catalog/brakes.jpg";
+import airBrakes from "../../public/images/catalog/air-brakes.jpg";
+import axlesSuspension from "../../public/images/catalog/axles-suspension.jpg";
+import craneHook from "../../public/images/catalog/crane-hook.jpg";
 import cylinderBlock from "../../public/images/catalog/cylinder-block.jpg";
-import hydraulic from "../../public/images/catalog/hydraulic.jpg";
+import excavatorHydraulic from "../../public/images/catalog/excavator-hydraulic.jpg";
+import excavatorUndercarriage from "../../public/images/catalog/excavator-undercarriage.jpg";
+import inductionTurbo from "../../public/images/catalog/induction-turbo.jpg";
 import japaneseVehicle from "../../public/images/catalog/japanese-vehicle.jpg";
 import koreanVehicle from "../../public/images/catalog/korean-vehicle.jpg";
 import marineCooling from "../../public/images/catalog/marine-cooling.jpg";
-import marineEngine from "../../public/images/catalog/marine-engine.jpg";
+import marinePropulsion from "../../public/images/catalog/marine-propulsion.jpg";
 import transmission from "../../public/images/catalog/transmission.jpg";
-import warehouse from "../../public/images/catalog/warehouse.jpg";
 import type { CategoryId } from "./inventory";
 
 export type Product = {
@@ -18,12 +21,11 @@ export type Product = {
   brands: string[];
   /** The "+N more" count from the design. */
   moreBrands?: number;
-  /** Leave out until there is a photo; the card then shows a grey area. */
-  image?: StaticImageData;
+  /** 1128 x 708px: three times the size it has on the card. */
+  image: StaticImageData;
 };
 
-// TODO: the photos were cut out of the design screenshot. Replace them with the
-// original exports, and add the two that are missing from the design.
+// The photos are free stock photos; remember/photo-sources.md lists where from.
 export const products: Product[] = [
   {
     category: "marine",
@@ -33,7 +35,7 @@ export const products: Product[] = [
     parts: ["Marine Engines", "Gearboxes", "Propulsion", "Cooling", "Shafts", "Seals", "Impellers"],
     brands: ["ZF Marine", "MTU", "Volvo Penta", "Cummins Marine", "Doosan", "Yanmar", "Caterpillar Marine", "MAN Marine"],
     moreBrands: 1,
-    image: marineEngine,
+    image: marinePropulsion,
   },
   {
     category: "marine",
@@ -51,7 +53,7 @@ export const products: Product[] = [
       "Critical support components for commercial trailers and cargo transport: axle assemblies, landing gear, fifth wheels, suspension linkages, shock absorbers, body panels, and wheel bearings.",
     parts: ["Axle", "Suspension", "Wheel Bearings", "Landing Gear", "Body Panels"],
     brands: ["BPW", "SAF-Holland", "JOST", "Hendrickson", "York"],
-    image: warehouse,
+    image: axlesSuspension,
   },
   {
     category: "truck-trailer",
@@ -60,7 +62,7 @@ export const products: Product[] = [
       "Safety-critical braking components for truck-trailer combinations: brake pads, calipers, air systems, valves, and compressors.",
     parts: ["Brake Pads", "Clutch", "Air Systems", "Valves", "Compressors"],
     brands: ["WABCO", "Knorr-Bremse", "Meritor", "BPW", "SAF-Holland"],
-    image: brakes,
+    image: airBrakes,
   },
   {
     category: "truck-trailer",
@@ -109,6 +111,7 @@ export const products: Product[] = [
     parts: ["Injectors", "Pumps", "Turbochargers", "Intercoolers", "Radiators", "Gaskets", "Seals", "Sensors"],
     brands: ["Caterpillar", "Cummins", "Perkins", "Deutz", "Detroit Diesel", "Volvo", "Scania", "MAN"],
     moreBrands: 1,
+    image: inductionTurbo,
   },
   {
     category: "construction",
@@ -118,7 +121,7 @@ export const products: Product[] = [
     parts: ["Hydraulic Pumps", "Swing Motors", "Travel Motors", "Final Drives"],
     brands: ["Komatsu", "Caterpillar", "Hitachi", "Volvo", "Kobelco", "Hyundai", "Doosan", "JCB"],
     moreBrands: 1,
-    image: hydraulic,
+    image: excavatorHydraulic,
   },
   {
     category: "construction",
@@ -128,7 +131,7 @@ export const products: Product[] = [
     parts: ["Undercarriage", "Rollers", "Sprockets", "Idlers", "Buckets", "Teeth", "Pins", "Bushings", "Cylinders"],
     brands: ["Komatsu", "Caterpillar", "Hitachi", "Volvo", "Kobelco", "Hyundai", "Doosan", "JCB"],
     moreBrands: 1,
-    image: warehouse,
+    image: excavatorUndercarriage,
   },
   {
     category: "crane",
@@ -137,5 +140,6 @@ export const products: Product[] = [
       "Lifting safety components for heavy mobile and crawler cranes: boom components, hydraulic cylinders, wire ropes, hooks, winches, slew bearings, pumps, control valves, electrical parts.",
     parts: ["Boom Components", "Hydraulic Cylinders", "Wire Ropes", "Hooks", "Winches", "Slew Bearings", "Pumps", "Valves", "Electrical"],
     brands: ["Tadano", "Kato", "Liebherr", "Terex", "Demag", "Manitowoc", "Sany", "Zoomlion"],
+    image: craneHook,
   },
 ];

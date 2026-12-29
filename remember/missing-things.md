@@ -27,21 +27,9 @@ Last updated: 29 December 2026
 
 ## Spare Parts Catalog page (/products)
 
-The current photos were cut out of the design screenshot, so they are a bit soft. Put the originals in `public/images/catalog/`.
-
-- [ ] Hero photo (orange robot arms)
-- [ ] Marine Engine & Propulsion Spares
-- [ ] Marine Cooling & Auxiliary Systems (now a camper van: replace?)
-- [ ] Heavy Duty Axles & Suspensions (same warehouse photo as Excavator Attachments)
-- [ ] Commercial Vehicle Air & Brake Systems
-- [ ] Truck Transmission & Drivetrain Parts
-- [ ] Japanese Light Vehicle Spares
-- [ ] Korean Light Vehicle Spares (now a bus: replace?)
-- [ ] Cylinder Blocks & Internal Engine Parts (now the inside of a gaming PC: replace?)
-- [ ] Engine Induction & Fuel Systems (**no photo**, broken in Figma)
-- [ ] Excavator Hydraulic & Drive Systems
-- [ ] Excavator Attachments & Undercarriage
-- [ ] Crane Lift & Load Control Components (**no photo**, broken in Figma)
+- [x] Hero photo (orange robot arms)
+- [x] Photos for all 12 product cards (free stock photos, see `photo-sources.md`)
+- [ ] Optional: replace the stock photos with photos of your own stock. Best size: 1128 x 708px or larger, in `public/images/catalog/`.
 
 Names of the hidden brands (file: `src/data/catalog.ts`):
 
