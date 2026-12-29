@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { emailUrl, whatsappUrl } from "@/data/contact";
 import { FileDropzone } from "./FileDropzone";
 import { FormField, inputStyles, labelStyles } from "./FormField";
@@ -19,6 +19,8 @@ function StepTitle({ children }: { children: React.ReactNode }) {
 const nextStep = "mt-[23px] border-t-[0.72px] border-gray-100 pt-[11.44px]";
 
 export function QuoteForm() {
+  const filesId = useId();
+  const messageId = useId();
   const [submitted, setSubmitted] = useState(false);
 
   return (
@@ -112,20 +114,20 @@ export function QuoteForm() {
       <div className={nextStep}>
         <StepTitle>3. Documents &amp; Additional Details</StepTitle>
         <label
-          htmlFor="quote-files"
+          htmlFor={filesId}
           className={`mt-[11.44px] mb-[5.72px] ${labelStyles}`}
         >
           Upload RFQ File / Parts List
         </label>
-        <FileDropzone id="quote-files" name="files" />
+        <FileDropzone id={filesId} name="files" />
         <label
-          htmlFor="quote-message"
+          htmlFor={messageId}
           className={`mt-[11.44px] mb-[5.72px] ${labelStyles}`}
         >
           Additional Message / Sourcing Instructions
         </label>
         <textarea
-          id="quote-message"
+          id={messageId}
           name="message"
           placeholder="Specify shipping terms, custom configurations, or additional requirements here..."
           className={`block h-28 resize-none py-[9.3px] xl:h-[75.8px] xl:leading-[14.3px] ${inputStyles}`}

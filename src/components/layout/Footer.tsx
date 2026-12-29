@@ -54,7 +54,7 @@ export function Footer() {
           <div>
             <FooterHeading>Contact Us</FooterHeading>
             <ul className="mt-[23px] space-y-[15px] leading-[14px]">
-              {contactItems.map(({ icon: Icon, text, href }) => (
+              {contactItems.map(({ label, icon: Icon, text, href }) => (
                 <li key={text} className="flex gap-1.5">
                   <Icon
                     aria-hidden
@@ -68,7 +68,10 @@ export function Footer() {
                       {text}
                     </a>
                   ) : (
-                    <span>{text}</span>
+                    <span>
+                      {label === "Business Hours" && "Hours: "}
+                      {text}
+                    </span>
                   )}
                 </li>
               ))}

@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 type FormFieldProps = React.ComponentProps<"input"> & {
   label: string;
   name: string;
@@ -11,14 +13,16 @@ export const inputStyles =
   "w-full rounded-[8.58px] border-[0.72px] border-gray-200 bg-white px-3 font-ui text-base text-black placeholder:text-black/50 focus:border-red-600 focus:outline-none xl:text-[10.01px] xl:placeholder:text-[9.65px]";
 
 export function FormField({ label, name, required, ...props }: FormFieldProps) {
+  const id = useId();
+
   return (
     <div>
-      <label htmlFor={`quote-${name}`} className={labelStyles}>
+      <label htmlFor={id} className={labelStyles}>
         {label}
         {required && " *"}
       </label>
       <input
-        id={`quote-${name}`}
+        id={id}
         name={name}
         required={required}
         className={`mt-[5.72px] h-11 xl:h-[32.89px] ${inputStyles}`}

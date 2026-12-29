@@ -1,4 +1,9 @@
-export type Faq = { question: string; answer: string };
+export type Faq = {
+  question: string;
+  answer: string;
+  /** Turns the matching words of the answer into a link. */
+  link?: { text: string; href: string };
+};
 
 export const faqColumns: { faqs: Faq[]; className: string }[] = [
   {
@@ -17,7 +22,8 @@ export const faqColumns: { faqs: Faq[]; className: string }[] = [
       {
         question: "Where is Al Amani Trading located?",
         answer:
-          "You can find our business location and directions in the map section on this page.",
+          "You can find our business location and directions in the map section on our Contact page.",
+        link: { text: "map section on our Contact page", href: "/contact#map" },
       },
       {
         question:

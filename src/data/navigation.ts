@@ -8,7 +8,7 @@ export const mainNav: (NavLink & { width: number })[] = [
   { label: "About", href: "/#about", width: 45 },
   { label: "Products", href: "/products", width: 65 },
   { label: "Industries", href: "/#industries", width: 71 },
-  { label: "Contact Us", href: "/#contact", width: 80 },
+  { label: "Contact Us", href: "/contact", width: 80 },
 ];
 
 export const quoteLink: NavLink = { label: "Get a Quote", href: "/#quote" };
@@ -18,7 +18,7 @@ export const quickLinks: NavLink[] = [
   { label: "About Us", href: "/#about" },
   { label: "Products Catalog", href: "/products" },
   { label: "Request a Quote", href: "/#quote" },
-  { label: "Contact Details", href: "/#contact" },
+  { label: "Contact Details", href: "/contact" },
 ];
 
 export const offeringLinks: NavLink[] = [

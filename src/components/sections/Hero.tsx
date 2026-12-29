@@ -49,7 +49,7 @@ export function Hero() {
             <ArrowRight aria-hidden className="size-5" />
           </Link>
           <Link
-            href="/#contact"
+            href="/contact"
             className={`${buttonStyles} border-[1.5px] border-white/65 bg-white/10 backdrop-blur-md hover:bg-white/15 sm:w-[238px]`}
           >
             Contact Us

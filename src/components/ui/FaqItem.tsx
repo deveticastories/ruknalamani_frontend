@@ -1,4 +1,5 @@
 import { Minus, Plus } from "lucide-react";
+import Link from "next/link";
 import type { Faq } from "@/data/faqs";
 
 type FaqItemProps = Faq & { defaultOpen?: boolean };
@@ -6,8 +7,11 @@ type FaqItemProps = Faq & { defaultOpen?: boolean };
 export function FaqItem({
   question,
   answer,
+  link,
   defaultOpen = false,
 }: FaqItemProps) {
+  const [before, after] = link ? answer.split(link.text) : [answer];
+
   return (
     <details
       open={defaultOpen}
@@ -29,7 +33,13 @@ export function FaqItem({
         </h3>
       </summary>
       <p className="-mt-3 max-w-[504px] pr-5 pb-[31px] pl-[60px] leading-[1.51] tracking-[0.1px] text-[#363049]/70 sm:pr-7 sm:pl-[92px]">
-        {answer}
+        {before}
+        {link && (
+          <Link href={link.href} className="underline hover:text-[#1b1139]">
+            {link.text}
+          </Link>
+        )}
+        {after}
       </p>
     </details>
   );
