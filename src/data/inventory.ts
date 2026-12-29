@@ -7,12 +7,13 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { brands, type Brand } from "./brands";
+import { brands } from "./brands";
 
-type CategoryDetails = {
-  description: string;
-  parts: string;
-  brands: Brand[];
+type BrandGroup = {
+  /** Only needed when a category has more than one group. */
+  title?: string;
+  /** Names that match one in `brands.ts` show its logo, others show as text. */
+  names: string[];
 };
 
 export type CategoryId =
@@ -33,11 +34,11 @@ export type InventoryCategory = {
   tabClassName: string;
   /** Set when the catalog page's filter button differs from the tab. */
   filter?: { title: string; className: string };
-  /** Leave out until the content is ready; the tab then shows "coming soon". */
-  details?: CategoryDetails;
+  description: string;
+  parts: string;
+  brandGroups: BrandGroup[];
 };
 
-// TODO: add `details` to the other five categories once the content exists.
 export const inventory: InventoryCategory[] = [
   {
     id: "marine",
@@ -45,13 +46,11 @@ export const inventory: InventoryCategory[] = [
     badge: "Marine Parts",
     icon: Ship,
     tabClassName: "w-[209px] pl-[19px] gap-[15px]",
-    details: {
-      description:
-        "Comprehensive supply of components for main engines, auxiliary engines, and auxiliary systems.",
-      parts:
-        "Marine engines, gearboxes, propulsion, engine components, cooling, fuel systems, turbochargers, heat exchangers, pumps, filters, gaskets, bearings, electrical, steering, hydraulic parts, shafts, seals, impellers.",
-      brands,
-    },
+    description:
+      "Comprehensive supply of components for main engines, auxiliary engines, and auxiliary systems.",
+    parts:
+      "Marine engines, gearboxes, propulsion, engine components, cooling, fuel systems, turbochargers, heat exchangers, pumps, filters, gaskets, bearings, electrical, steering, hydraulic parts, shafts, seals, impellers.",
+    brandGroups: [{ names: brands.map(({ name }) => name) }],
   },
   {
     id: "truck-trailer",
@@ -60,6 +59,44 @@ export const inventory: InventoryCategory[] = [
     icon: Truck,
     tabClassName: "w-[204px] pl-[23px] gap-1.5",
     filter: { title: "Truck & Trailer", className: "w-[169px] pl-6 gap-2" },
+    description:
+      "Premium grade spares for heavy-duty commercial transport and towing assemblies.",
+    parts:
+      "Engine, transmission, gearbox, differential, axle, brake, clutch, suspension, steering, cooling, electrical, lighting, body, wheel bearings, air systems.",
+    brandGroups: [
+      {
+        title: "Truck Brands",
+        names: [
+          "MAN",
+          "Mercedes-Benz",
+          "Volvo Penta",
+          "Scania",
+          "DAF",
+          "Iveco",
+          "Isuzu",
+          "Hino",
+          "Fuso",
+          "Ashok Leyland",
+          "Tata",
+          "Sinotruk HOWO",
+          "FAW",
+          "Dongfeng",
+        ],
+      },
+      {
+        title: "Trailer Brands",
+        names: [
+          "BPW",
+          "SAF-Holland",
+          "JOST",
+          "WABCO",
+          "Knorr-Bremse",
+          "Meritor",
+          "Hendrickson",
+          "York",
+        ],
+      },
+    ],
   },
   {
     id: "light-vehicle",
@@ -67,6 +104,31 @@ export const inventory: InventoryCategory[] = [
     badge: "Light Vehicle",
     icon: Settings,
     tabClassName: "w-[210px] pl-6 gap-[15px]",
+    description:
+      "OEM and high-quality replacement parts for passenger cars, SUVs, and commercial pickups.",
+    parts:
+      "Braking, engine gaskets, cooling systems, electricals, suspension components, timing kits, filters, sensors, and steering gear.",
+    brandGroups: [
+      {
+        title: "Japanese Brands",
+        names: [
+          "Toyota",
+          "Nissan",
+          "Honda",
+          "Mazda",
+          "Mitsubishi Heavy Industries",
+          "Suzuki",
+          "Isuzu",
+          "Subaru",
+          "Lexus",
+          "Infiniti",
+        ],
+      },
+      {
+        title: "Korean Brands",
+        names: ["Hyundai SeasAll", "Kia", "Daewoo", "SsangYong", "Genesis"],
+      },
+    ],
   },
   {
     id: "engine",
@@ -74,6 +136,25 @@ export const inventory: InventoryCategory[] = [
     badge: "Engine Parts",
     icon: Wrench,
     tabClassName: "w-[198px] pl-[17px] gap-[15px]",
+    description:
+      "Precision-engineered internal engine parts for light, medium, and heavy-duty drivetrains.",
+    parts:
+      "Cylinder block, head, liners, pistons, rings, rods, crankshaft, camshaft, bearings, valves, timing components, pumps, injectors, turbochargers, intercoolers, radiators, thermostats, sensors, filters, gasket kits, seal kits.",
+    brandGroups: [
+      {
+        names: [
+          "Caterpillar",
+          "Cummins Marine",
+          "Perkins",
+          "Deutz",
+          "Detroit Diesel",
+          "Volvo Penta",
+          "Scania",
+          "MAN",
+          "Mercedes-Benz",
+        ],
+      },
+    ],
   },
   {
     id: "construction",
@@ -81,6 +162,25 @@ export const inventory: InventoryCategory[] = [
     badge: "Construction Equipment",
     icon: Construction,
     tabClassName: "w-[235px] pl-[22px] gap-4",
+    description:
+      "Heavy excavator and earthmoving machinery spares designed to withstand heavy workloads.",
+    parts:
+      "Excavator parts, hydraulic pumps, swing motors, travel motors, undercarriage, rollers, sprockets, idlers, buckets, teeth, pins, bushings, cylinders, final drives.",
+    brandGroups: [
+      {
+        names: [
+          "Komatsu",
+          "Caterpillar",
+          "Hitachi",
+          "Volvo Penta",
+          "Kobelco",
+          "Hyundai SeasAll",
+          "Doosan",
+          "JCB",
+          "Sany",
+        ],
+      },
+    ],
   },
   {
     id: "crane",
@@ -88,8 +188,27 @@ export const inventory: InventoryCategory[] = [
     badge: "Crane Parts",
     icon: Anchor,
     tabClassName: "w-[147px] pl-4 gap-[13px] -ml-[3px]",
+    description:
+      "Load-bearing safety-critical components for mobile, crawler, and industrial tower cranes.",
+    parts:
+      "Boom components, hydraulic cylinders, wire ropes, hooks, winches, slew bearings, pumps, control valves, electrical parts.",
+    brandGroups: [
+      {
+        names: [
+          "Tadano",
+          "Kato",
+          "Liebherr",
+          "Terex",
+          "Demag",
+          "Manitowoc",
+          "Sany",
+          "Zoomlion",
+        ],
+      },
+    ],
   },
 ];
 
-export const catalogUrl = (id: CategoryId) =>
-  `/products?category=${id}#catalog`;
+/** With `search`, the catalog opens with that text in its search box. */
+export const catalogUrl = (id: CategoryId, search?: string) =>
+  `/products?category=${id}${search ? `&search=${encodeURIComponent(search)}` : ""}#catalog`;

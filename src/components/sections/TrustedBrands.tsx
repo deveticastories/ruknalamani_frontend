@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { brands } from "@/data/brands";
+import { BrandMarquee } from "./BrandMarquee";
 
 export function TrustedBrands() {
   return (
@@ -29,26 +28,7 @@ export function TrustedBrands() {
         </p>
       </div>
 
-      {/* Two identical copies slide left by one copy, so the loop has no seam. */}
-      <div className="relative mt-10 flex w-max animate-marquee lg:mt-[52px]">
-        {[0, 1].map((copy) => (
-          <ul key={copy} aria-hidden={copy > 0} className="flex shrink-0">
-            {brands.map(({ name, logo, highlighted }) => (
-              <li
-                key={name}
-                className="mr-4 flex aspect-[276/260] w-[44vw] max-w-[276px] shrink-0 items-center justify-center bg-[#e2e2e2] md:mr-[min(4.79vw,69px)] md:w-[19.17vw]"
-              >
-                <Image
-                  src={logo}
-                  alt={name}
-                  sizes="109px"
-                  className={`h-auto ${highlighted ? "w-[38%]" : "w-[39.5%] opacity-60"}`}
-                />
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
+      <BrandMarquee />
     </section>
   );
 }

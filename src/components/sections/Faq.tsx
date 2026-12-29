@@ -24,12 +24,8 @@ export function Faq() {
         <div className="mx-auto mt-10 grid max-w-[1146px] items-start gap-5 lg:grid-cols-2 lg:gap-[30px]">
           {faqColumns.map(({ faqs, className }, column) => (
             <div key={column} className={`grid gap-5 ${className}`}>
-              {faqs.map((faq, row) => (
-                <FaqItem
-                  key={faq.question}
-                  {...faq}
-                  defaultOpen={column === 0 && row === 0}
-                />
+              {faqs.map((faq) => (
+                <FaqItem key={faq.question} {...faq} />
               ))}
             </div>
           ))}

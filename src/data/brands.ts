@@ -19,13 +19,11 @@ import zf from "../../public/images/brands/ZF Marine (1).png";
 export type Brand = {
   name: string;
   logo: StaticImageData;
-  /** Shown in full colour in the moving row; the others are faded. */
-  highlighted?: boolean;
 };
 
 /** Used by the moving row and by Marine's brand coverage, in this order. */
 export const brands: Brand[] = [
-  { name: "ZF", logo: zf, highlighted: true },
+  { name: "ZF", logo: zf },
   { name: "MTU", logo: mtu },
   { name: "Volvo Penta", logo: volvoPenta },
   { name: "Cummins Marine", logo: cummins },
@@ -42,3 +40,6 @@ export const brands: Brand[] = [
   { name: "Mitsubishi Heavy Industries", logo: mitsubishi },
   { name: "Hyundai SeasAll", logo: hyundai },
 ];
+
+/** Finds a logo by brand name. Brands without a logo file show their name. */
+export const brandLogos = new Map(brands.map(({ name, logo }) => [name, logo]));

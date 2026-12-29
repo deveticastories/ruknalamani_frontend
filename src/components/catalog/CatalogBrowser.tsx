@@ -1,7 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { CategoryPill } from "@/components/ui/CategoryPill";
 import { products, type Product } from "@/data/catalog";
@@ -14,6 +14,7 @@ function matches(product: Product, search: string) {
     product.description,
     ...product.parts,
     ...product.brands,
+    ...(product.hiddenBrands ?? []),
   ]
     .join(" ")
     .toLowerCase();
@@ -32,13 +33,36 @@ function selectCategory(id: string | null) {
   );
 }
 
-/** Reads the category from the address. Needs a Suspense boundary. */
+/** Reads the category and search from the address. Needs a Suspense boundary. */
 export function CatalogBrowser() {
-  return <CatalogList category={useSearchParams().get("category")} />;
+  const params = useSearchParams();
+  // Next keeps this page's state while it is hidden. The key starts the search
+  // fresh when a link opens the page; going back still restores it.
+  const { bfcacheId } = useRouter();
+
+  return (
+    <CatalogList
+      key={bfcacheId}
+      category={params.get("category")}
+      linkedSearch={params.get("search") ?? ""}
+    />
+  );
 }
 
-export function CatalogList({ category }: { category: string | null }) {
-  const [search, setSearch] = useState("");
+type CatalogListProps = {
+  category: string | null;
+  /** Search text that came with the link, such as a brand name. */
+  linkedSearch?: string;
+};
+
+export function CatalogList({ category, linkedSearch = "" }: CatalogListProps) {
+  const [search, setSearch] = useState(linkedSearch);
+  // Follow the address when it changes, so a brand never outlives its link.
+  const [followed, setFollowed] = useState(linkedSearch);
+  if (followed !== linkedSearch) {
+    setFollowed(linkedSearch);
+    setSearch(linkedSearch);
+  }
   const selected = inventory.find(({ id }) => id === category)?.id;
   const visible = products.filter(
     (product) =>

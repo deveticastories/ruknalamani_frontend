@@ -2,21 +2,11 @@ import { Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import type { Faq } from "@/data/faqs";
 
-type FaqItemProps = Faq & { defaultOpen?: boolean };
-
-export function FaqItem({
-  question,
-  answer,
-  link,
-  defaultOpen = false,
-}: FaqItemProps) {
+export function FaqItem({ question, answer, link }: Faq) {
   const [before, after] = link ? answer.split(link.text) : [answer];
 
   return (
-    <details
-      open={defaultOpen}
-      className="group outline-[#1b1139] has-[summary:focus-visible]:outline-2 rounded-[5px] bg-white shadow-[0_24.56px_32.74px_-14.73px_#95959540]"
-    >
+    <details className="group outline-[#1b1139] has-[summary:focus-visible]:outline-2 rounded-[5px] bg-white shadow-[0_24.56px_32.74px_-14.73px_#95959540]">
       <summary className="flex min-h-[100px] cursor-pointer list-none items-center gap-3 py-5 pr-5 pl-4 outline-none sm:gap-7 sm:pr-7 sm:pl-8 [&::-webkit-details-marker]:hidden">
         <span aria-hidden className="flex w-8 shrink-0 justify-center">
           <Plus

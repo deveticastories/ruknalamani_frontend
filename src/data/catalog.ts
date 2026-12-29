@@ -11,7 +11,7 @@ import koreanVehicle from "../../public/images/catalog/korean-vehicle.jpg";
 import marineCooling from "../../public/images/catalog/marine-cooling.jpg";
 import marinePropulsion from "../../public/images/catalog/marine-propulsion.jpg";
 import transmission from "../../public/images/catalog/transmission.jpg";
-import type { CategoryId } from "./inventory";
+import { catalogUrl, type CategoryId } from "./inventory";
 
 export type Product = {
   category: CategoryId;
@@ -21,6 +21,8 @@ export type Product = {
   brands: string[];
   /** The "+N more" count from the design. */
   moreBrands?: number;
+  /** The brands behind that count. Not shown, but the search finds them. */
+  hiddenBrands?: string[];
   /** 1128 x 708px: three times the size it has on the card. */
   image: StaticImageData;
 };
@@ -72,6 +74,7 @@ export const products: Product[] = [
     parts: ["Truck Engines", "Transmission", "Gearbox", "Differential", "Steering", "Cooling", "Electrical", "Lighting"],
     brands: ["MAN", "Mercedes-Benz", "Volvo Trucks", "Scania", "DAF", "Iveco", "Isuzu", "Hino"],
     moreBrands: 6,
+    hiddenBrands: ["Fuso", "Ashok Leyland", "Tata", "Sinotruk HOWO", "FAW", "Dongfeng"],
     image: transmission,
   },
   {
@@ -82,6 +85,7 @@ export const products: Product[] = [
     parts: ["Engine Components", "Brakes", "Suspension", "Steering", "Electrical", "Filters", "Gaskets"],
     brands: ["Toyota", "Nissan", "Honda", "Mazda", "Mitsubishi", "Suzuki", "Isuzu", "Subaru"],
     moreBrands: 2,
+    hiddenBrands: ["Lexus", "Infiniti"],
     image: japaneseVehicle,
   },
   {
@@ -101,6 +105,7 @@ export const products: Product[] = [
     parts: ["Cylinder Block", "Head", "Liners", "Pistons", "Rings", "Rods", "Crankshaft", "Camshaft", "Bearings"],
     brands: ["Caterpillar", "Cummins", "Perkins", "Deutz", "Detroit Diesel", "Volvo", "Scania", "MAN"],
     moreBrands: 1,
+    hiddenBrands: ["Mercedes-Benz"],
     image: cylinderBlock,
   },
   {
@@ -111,6 +116,7 @@ export const products: Product[] = [
     parts: ["Injectors", "Pumps", "Turbochargers", "Intercoolers", "Radiators", "Gaskets", "Seals", "Sensors"],
     brands: ["Caterpillar", "Cummins", "Perkins", "Deutz", "Detroit Diesel", "Volvo", "Scania", "MAN"],
     moreBrands: 1,
+    hiddenBrands: ["Mercedes-Benz"],
     image: inductionTurbo,
   },
   {
@@ -121,6 +127,7 @@ export const products: Product[] = [
     parts: ["Hydraulic Pumps", "Swing Motors", "Travel Motors", "Final Drives"],
     brands: ["Komatsu", "Caterpillar", "Hitachi", "Volvo", "Kobelco", "Hyundai", "Doosan", "JCB"],
     moreBrands: 1,
+    hiddenBrands: ["Sany"],
     image: excavatorHydraulic,
   },
   {
@@ -131,6 +138,7 @@ export const products: Product[] = [
     parts: ["Undercarriage", "Rollers", "Sprockets", "Idlers", "Buckets", "Teeth", "Pins", "Bushings", "Cylinders"],
     brands: ["Komatsu", "Caterpillar", "Hitachi", "Volvo", "Kobelco", "Hyundai", "Doosan", "JCB"],
     moreBrands: 1,
+    hiddenBrands: ["Sany"],
     image: excavatorUndercarriage,
   },
   {
@@ -143,3 +151,23 @@ export const products: Product[] = [
     image: craneHook,
   },
 ];
+
+/**
+ * The catalog page showing one brand's products. The catalog shortens some
+ * names ("Volvo Penta" is "Volvo" on engine parts), so this drops words from
+ * the end until a product matches. With no match it shows the whole category.
+ */
+export function brandUrl(category: CategoryId, brand: string) {
+  const covered = products
+    .filter((product) => product.category === category)
+    .flatMap(({ brands, hiddenBrands = [] }) => [...brands, ...hiddenBrands]);
+  const words = brand.split(" ");
+  while (words.length > 0) {
+    const name = words.join(" ");
+    if (covered.some((item) => `${item} `.startsWith(`${name} `))) {
+      return catalogUrl(category, name);
+    }
+    words.pop();
+  }
+  return catalogUrl(category);
+}

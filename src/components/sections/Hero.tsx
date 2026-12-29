@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ShieldIcon } from "@/components/ui/ShieldIcon";
-import heroImage from "../../../public/images/hero.png";
+import heroImage from "../../../public/images/hero.jpg";
 
 const buttonStyles =
   "flex h-[62px] items-center justify-center gap-1 rounded-full pt-0.5 font-heading text-[17px] font-semibold text-white transition-colors";

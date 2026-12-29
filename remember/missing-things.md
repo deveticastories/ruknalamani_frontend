@@ -21,13 +21,9 @@ Last updated: 29 December 2026
 
 ## Home page
 
-- [ ] **Spare Parts Inventory: five tabs say "Content coming soon."** Each needs a description, a parts list and brand logos.
-  File: `src/data/inventory.ts`
-  - [ ] Truck & Trailer Parts
-  - [ ] Light Vehicle Parts
-  - [ ] Engine Spare Parts
-  - [ ] Construction Equipment
-  - [ ] Crane Parts
+- [x] **Spare Parts Inventory:** all six tabs have their description, parts list and brands.
+- [ ] Optional: logos for the inventory brands that show as a name only (Toyota, Komatsu, Liebherr and others). Put the files in `public/images/brands/` and add them in `src/data/brands.ts`.
+- [ ] Optional: car, truck and digger versions of three logos. The files we have are the marine ones: Volvo Penta, Hyundai SeasAll and Cummins Marine.
 
 ## Spare Parts Catalog page (/products)
 
@@ -37,13 +33,13 @@ Last updated: 29 December 2026
 
 Names of the hidden brands (file: `src/data/catalog.ts`):
 
-- [ ] Marine Engine & Propulsion: +1 more
-- [ ] Truck Transmission & Drivetrain: +6 more
-- [ ] Japanese Light Vehicle: +2 more
-- [ ] Cylinder Blocks: +1 more
-- [ ] Engine Induction & Fuel: +1 more
-- [ ] Excavator Hydraulic & Drive: +1 more
-- [ ] Excavator Attachments: +1 more
+- [ ] Marine Engine & Propulsion: +1 more. Is it Scania or Detroit Diesel? Until then, pressing either of them opens all marine parts.
+- [x] Truck Transmission & Drivetrain: +6 more (from the inventory brand lists)
+- [x] Japanese Light Vehicle: +2 more (from the inventory brand lists)
+- [x] Cylinder Blocks: +1 more (from the inventory brand lists)
+- [x] Engine Induction & Fuel: +1 more (from the inventory brand lists)
+- [x] Excavator Hydraulic & Drive: +1 more (from the inventory brand lists)
+- [x] Excavator Attachments: +1 more (from the inventory brand lists)
 
 Also:
 
