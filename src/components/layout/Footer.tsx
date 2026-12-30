@@ -41,10 +41,10 @@ export function Footer() {
   return (
     <footer id="contact" className="bg-gray-900 text-sm leading-6 text-gray-400">
       <Container className="pt-14 pb-[26px]">
-        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-[530fr_200fr_250fr_268fr] xl:gap-x-0">
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-[400fr_200fr_220fr_284fr] xl:gap-x-12">
           <div className="sm:col-span-3 xl:col-span-1 xl:pt-3.5">
             <Logo className="w-[244px]" />
-            <p className="mt-6 max-w-[445px] text-base xl:mt-[36.5px] xl:ml-[3px]">
+            <p className="mt-6 max-w-[360px] text-base xl:mt-[36.5px] xl:ml-[3px]">
               Supplier of Marine, Truck &amp; Trailer, Light Vehicle, Engine,
               Excavator, Crane and Industrial spare parts with global sourcing
               and fast delivery.

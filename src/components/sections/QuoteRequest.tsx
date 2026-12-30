@@ -26,7 +26,7 @@ export function QuoteRequest() {
             className="absolute top-11 left-[37px] h-[203px] w-[384px] max-w-[80%] bg-[#0773c3]/80 blur-[58px]"
           />
           <div className="relative px-6 pt-[41px] text-white sm:px-[55px]">
-            <SectionEyebrow className="font-medium text-[#dc0009]! after:bg-red-100/64!">
+            <SectionEyebrow className="font-medium text-white! after:bg-red-100/64!">
               RFQ Portal
             </SectionEyebrow>
             <p className="mt-[7.5px] font-heading text-[clamp(1.75rem,4.5vw,42px)] leading-[1.167] font-semibold">
