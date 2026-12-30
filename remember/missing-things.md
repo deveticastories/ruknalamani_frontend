@@ -9,13 +9,14 @@ Last updated: 30 December 2026
 - [ ] **Quote form does not send anything.** Decide where requests go (for example info@alamanitrading.ae). Until then, visitors see a "your request has not been sent" notice.
   File: `src/components/forms/QuoteForm.tsx`
 - [x] **FAQ "Where is Al Amani Trading located?"** Now links to the map on the Contact page.
-- [ ] **Which office address, phone number and hours are right?** The website and Google Maps disagree (checked 29 December 2026):
-  - Website: Office 605-79, Al Reem Bldg, Muwailah, Sharjah. Phone +971 56 988 5371. Closes 6 PM.
-  - Google Maps (Rukn Al Amani General Trading LLC): Office No 3, 1st floor, Grand Business Center, Bukhatir Tower, Al Majaz 3, Sharjah. Phone +971 56 989 9711. Closes 8 PM.
-  The Contact page, its map and the footer use the website address for now.
+- [x] **Office address and map.** Decided 30 December 2026: both show the building on the company's Google Maps listing, Grand Business Center, Bukhatir Tower, Al Majaz 3, Sharjah, UAE. The old Al Reem Bldg office address is not used. The listing also gives Office No 3, 1st floor, which is left out.
+- [ ] **Which phone number and hours are right?** The website and Google Maps disagree:
+  - Website: +971 56 988 5371. Closes 6 PM.
+  - Google Maps: +971 56 989 9711. Closes 8 PM (checked 29 December 2026).
   File: `src/data/contact.ts`
 - [ ] **WhatsApp number.** Confirm that +971 56 988 5371 is on WhatsApp. All the WhatsApp buttons use it.
   File: `src/data/contact.ts`
+- [x] **Website address (domain).** alamanitrading.ae, as on the Google Maps listing. Used in the sitemap and robots files (`src/data/site.ts`).
 - [ ] **Privacy Policy and Terms of Service.** The footer links go nowhere. Needs the text for both pages. The Privacy Policy should mention the Google Map on the Contact page.
   File: `src/data/navigation.ts`
 

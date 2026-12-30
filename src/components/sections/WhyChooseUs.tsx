@@ -1,48 +1,41 @@
 import { Container } from "@/components/ui/Container";
-import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { advantages } from "@/data/advantages";
 
 export function WhyChooseUs() {
   return (
     <section
       aria-labelledby="why-choose-us-title"
-      className="relative overflow-hidden bg-white py-20 lg:pt-[143px] lg:pb-[126px]"
+      className="bg-white py-16 lg:py-20"
     >
-      {/* Pale logo stroke that shows between the cards. */}
-      <svg
-        viewBox="415 415 721 711"
-        aria-hidden
-        className="absolute top-[415px] left-[calc(50%-305px)] w-[721px] fill-[#ea002a]/3"
-      >
-        <path d="M806 415 1135 750 927 953 708 727 759 679 945 864 1056 750 796 490 542 733 840 1037 748 1125 416 776Z" />
-      </svg>
-
-      <Container className="relative">
-        <SectionEyebrow className="mx-auto font-medium">
-          Our Advantages
-        </SectionEyebrow>
+      <Container>
         <h2
           id="why-choose-us-title"
-          className="mt-[17px] text-center font-heading text-[clamp(1.75rem,4.5vw,42px)] leading-[1.07] font-semibold"
+          className="text-center font-heading text-[clamp(1.75rem,4.5vw,42px)] leading-[1.07] font-semibold"
         >
           Why Choose Rukn Al Amani
         </h2>
 
-        <ul className="mx-auto mt-12 grid max-w-[1163px] gap-[23px] sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 xl:gap-x-[25px]">
+        {/* Desktop: four cards, then three wider ones. Tablet: pairs, with the last card full width. */}
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 xl:grid-cols-12">
           {advantages.map(({ icon: Icon, title, text }) => (
+            // The item stays still while the card inside it rises, so the card
+            // does not flicker when the cursor is on its bottom edge. Tailwind's
+            // group-hover skips touch screens, so the card uses its own rule.
             <li
               key={title}
-              className="rounded bg-[#edf5fd] px-[27px] pt-[21px] pb-[23.5px] lg:max-xl:px-5"
+              className="sm:max-xl:last:col-span-2 xl:col-span-4 xl:nth-[-n+4]:col-span-3"
             >
-              <span className="flex h-11 w-[47px] items-center justify-center rounded-[3px] bg-[#060f29] text-white">
-                <Icon aria-hidden className="size-6" />
-              </span>
-              <h3 className="mt-6 font-heading text-xl leading-[26px] font-semibold lg:mt-[49.5px]">
-                {title}
-              </h3>
-              <p className="mt-[9px] text-lg leading-[26px] text-gray-700 xl:max-w-[292px]">
-                {text}
-              </p>
+              <div className="h-full bg-[#edf5fd] px-6 py-7 transition-[translate,box-shadow] duration-300 [li:is(:hover,:active)>&]:-translate-y-2 [li:is(:hover,:active)>&]:shadow-[0_20px_40px_-12px_#0000002e] motion-reduce:transition-none xl:min-h-[265px]">
+                <span className="flex size-12 items-center justify-center rounded-[3px] bg-[#060f29] text-white">
+                  <Icon aria-hidden className="size-6" />
+                </span>
+                <h3 className="mt-6 font-heading text-lg leading-[26px] font-semibold tracking-[-0.01em] xl:mt-[50px]">
+                  {title}
+                </h3>
+                <p className="mt-2 max-w-[370px] text-base leading-[25px] text-gray-700">
+                  {text}
+                </p>
+              </div>
             </li>
           ))}
         </ul>

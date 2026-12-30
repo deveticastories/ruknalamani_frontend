@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { emailUrl, whatsappUrl } from "@/data/contact";
 import { FileDropzone } from "./FileDropzone";
 import { FormField, inputStyles, labelStyles } from "./FormField";
@@ -19,13 +19,24 @@ function StepTitle({ children }: { children: React.ReactNode }) {
 
 const nextStep = "mt-6 border-t border-gray-100 pt-5";
 
+const noSubscription = () => () => {};
+
 export function QuoteForm() {
+  // False until the page's scripts run. Submitting before then would skip
+  // onSubmit, so the button (and the Enter key with it) stays off.
+  const ready = useSyncExternalStore(
+    noSubscription,
+    () => true,
+    () => false,
+  );
   const filesId = useId();
   const messageId = useId();
   const [submitted, setSubmitted] = useState(false);
 
   return (
     <form
+      // The default, GET, would put personal data in the page address.
+      method="post"
       className="mt-[18.5px]"
       onSubmit={(event) => {
         event.preventDefault();
@@ -141,10 +152,21 @@ export function QuoteForm() {
 
       <button
         type="submit"
+        disabled={!ready}
         className="mt-[28.6px] h-12 w-full cursor-pointer rounded-[8.58px] bg-red-600 font-heading text-base font-bold text-white shadow-md shadow-red-600/25 transition-colors hover:bg-red-700"
       >
         Submit Request for Quote
       </button>
+
+      <noscript>
+        <p className="mt-4 text-sm leading-5 text-gray-700">
+          This form needs JavaScript. Please email us at{" "}
+          <a href={emailUrl} className="text-red-600 underline">
+            {emailUrl.replace("mailto:", "")}
+          </a>
+          .
+        </p>
+      </noscript>
 
       <p role="status" className="text-sm leading-5 text-gray-700">
         {submitted && (

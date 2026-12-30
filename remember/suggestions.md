@@ -19,9 +19,9 @@ Last updated: 30 December 2026
 
 ## Google and sharing
 
-- [ ] **Company icon in the browser tab.** It still shows the Next.js starter icon.
+- [x] **Company icon in the browser tab.** Done: `favicon.ico`, `icon.svg` and `apple-icon.png` in `src/app/`.
 - [ ] **Preview picture** for when the link is shared on WhatsApp or LinkedIn.
-- [ ] **Sitemap and robots files**, so Google finds every page.
+- [x] **Sitemap and robots files**, so Google finds every page. Add new pages to `src/app/sitemap.ts`.
 - [ ] **Company details for Google** (address, phone, opening hours) in the format it reads.
 
 ## Tidying up

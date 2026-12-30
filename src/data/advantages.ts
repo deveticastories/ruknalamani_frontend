@@ -1,10 +1,10 @@
 import {
+  BadgeCheck,
   CircleCheck,
   Clock,
   FileText,
   Globe,
   Settings,
-  ShieldCheck,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -13,7 +13,7 @@ type Advantage = { icon: LucideIcon; title: string; text: string };
 
 export const advantages: Advantage[] = [
   {
-    icon: ShieldCheck,
+    icon: BadgeCheck,
     title: "Genuine & OEM Parts",
     text: "100% authentic manufacturer parts and certified OEM spares for total equipment reliability.",
   },
