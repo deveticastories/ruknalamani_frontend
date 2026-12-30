@@ -13,7 +13,7 @@ export function BrandMarquee() {
     <div className="relative mt-10 flex w-max animate-marquee lg:mt-[52px]">
       {[0, 1].map((copy) => (
         <ul key={copy} aria-hidden={copy > 0} className="flex shrink-0">
-          {brands.map(({ name, logo }) => (
+          {brands.map(({ name, logo, wide }) => (
             <li
               key={name}
               className="mr-4 w-[44vw] max-w-[276px] shrink-0 md:mr-[min(4.79vw,69px)] md:w-[19.17vw]"
@@ -32,8 +32,12 @@ export function BrandMarquee() {
                 <Image
                   src={logo}
                   alt={name}
-                  sizes="109px"
-                  className={`h-auto transition-opacity duration-300 w-[39.5%] ${
+                  sizes={wide ? "193px" : "109px"}
+                  // Every logo gets the same white box. Wide logos fill it, with
+                  // their blank top and bottom cropped.
+                  className={`aspect-[193/109] w-[70%] bg-[#fefefe] transition-opacity duration-300 ${
+                    wide ? "object-cover" : "object-contain"
+                  } ${
                     name === bright
                       ? ""
                       : "opacity-60 group-hover:opacity-100 group-active:opacity-100"

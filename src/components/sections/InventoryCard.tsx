@@ -77,16 +77,25 @@ export function InventoryCard({ category }: { category: InventoryCategory }) {
             )}
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(68px,1fr))] gap-3 sm:grid-cols-3 xl:grid-cols-[repeat(3,112px)]">
               {names.map((name) => {
-                const logo = brandLogos.get(name);
+                const brand = brandLogos.get(name);
                 return (
                   <li key={name}>
                     <Link
                       href={brandUrl(id, name)}
                       aria-label={`${name}: view in catalog`}
-                      className={`flex h-full items-center justify-center rounded-xl border border-gray-200/80 bg-white transition-colors hover:border-gray-400 ${logo ? "min-h-20" : "min-h-16"}`}
+                      className={`flex h-full items-center justify-center rounded-xl border border-gray-200/80 bg-white transition-colors hover:border-gray-400 ${brand ? "min-h-20" : "min-h-16"}`}
                     >
-                      {logo ? (
-                        <Image src={logo} alt="" width={46} height={46} />
+                      {brand ? (
+                        <Image
+                          src={brand.logo}
+                          alt=""
+                          sizes={brand.wide ? "104px" : "46px"}
+                          className={
+                            brand.wide
+                              ? "h-[46px] w-[104px] object-cover"
+                              : "size-[46px]"
+                          }
+                        />
                       ) : (
                         <span className="text-center font-ui text-[10px] leading-4 font-semibold text-gray-800 sm:text-xs">
                           {name}
