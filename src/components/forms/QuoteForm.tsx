@@ -4,19 +4,20 @@ import { useId, useState } from "react";
 import { emailUrl, whatsappUrl } from "@/data/contact";
 import { FileDropzone } from "./FileDropzone";
 import { FormField, inputStyles, labelStyles } from "./FormField";
+import { email, personName, phone, placeName, quantity } from "./rules";
 
 const fieldGrid =
-  "mt-[11.44px] grid gap-[17.16px] sm:grid-cols-2 lg:grid-cols-3";
+  "mt-4 grid gap-4 sm:grid-cols-2 sm:[&>:first-child]:col-span-2";
 
 function StepTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="border-l-[2.86px] border-red-600 pl-[8.66px] font-ui text-[15px] leading-[17.16px] font-bold text-gray-900">
+    <h3 className="border-l-[2.86px] border-red-600 pl-[8.66px] font-ui text-base leading-5 font-bold text-gray-900">
       {children}
     </h3>
   );
 }
 
-const nextStep = "mt-[23px] border-t-[0.72px] border-gray-100 pt-[11.44px]";
+const nextStep = "mt-6 border-t border-gray-100 pt-5";
 
 export function QuoteForm() {
   const filesId = useId();
@@ -47,6 +48,7 @@ export function QuoteForm() {
           name="person"
           placeholder="E.g., John Doe"
           autoComplete="name"
+          {...personName}
           required
         />
         <FormField
@@ -54,6 +56,7 @@ export function QuoteForm() {
           name="country"
           placeholder="E.g., UAE, Kenya, Saudi Arabia"
           autoComplete="country-name"
+          {...placeName}
           required
         />
         <FormField
@@ -62,6 +65,7 @@ export function QuoteForm() {
           type="email"
           placeholder="email@company.com"
           autoComplete="email"
+          {...email}
           required
         />
         <FormField
@@ -70,6 +74,7 @@ export function QuoteForm() {
           type="tel"
           placeholder="E.g., +971 56 123 4567"
           autoComplete="tel"
+          {...phone}
           required
         />
       </div>
@@ -101,9 +106,8 @@ export function QuoteForm() {
           <FormField
             label="Required Quantity"
             name="quantity"
-            type="number"
-            min={1}
             defaultValue={1}
+            {...quantity}
             // Typing replaces the 1 instead of adding to it.
             onFocus={(event) => event.currentTarget.select()}
             required
@@ -115,28 +119,29 @@ export function QuoteForm() {
         <StepTitle>3. Documents &amp; Additional Details</StepTitle>
         <label
           htmlFor={filesId}
-          className={`mt-[11.44px] mb-[5.72px] ${labelStyles}`}
+          className={`mt-4 mb-1.5 ${labelStyles}`}
         >
           Upload RFQ File / Parts List
         </label>
         <FileDropzone id={filesId} name="files" />
         <label
           htmlFor={messageId}
-          className={`mt-[11.44px] mb-[5.72px] ${labelStyles}`}
+          className={`mt-4 mb-1.5 ${labelStyles}`}
         >
           Additional Message / Sourcing Instructions
         </label>
         <textarea
           id={messageId}
           name="message"
+          maxLength={2000}
           placeholder="Specify shipping terms, custom configurations, or additional requirements here..."
-          className={`block h-28 resize-none py-[9.3px] xl:h-[75.8px] xl:leading-[14.3px] ${inputStyles}`}
+          className={`block h-28 resize-y py-2.5 ${inputStyles}`}
         />
       </div>
 
       <button
         type="submit"
-        className="mt-[28.6px] h-[52px] w-full cursor-pointer rounded-[8.58px] bg-red-600 font-heading text-base font-bold text-white shadow-md shadow-red-600/25 transition-colors hover:bg-red-700 xl:h-[42.91px] xl:text-[12.59px]"
+        className="mt-[28.6px] h-12 w-full cursor-pointer rounded-[8.58px] bg-red-600 font-heading text-base font-bold text-white shadow-md shadow-red-600/25 transition-colors hover:bg-red-700"
       >
         Submit Request for Quote
       </button>

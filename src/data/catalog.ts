@@ -19,9 +19,7 @@ export type Product = {
   description: string;
   parts: string[];
   brands: string[];
-  /** The "+N more" count from the design. */
-  moreBrands?: number;
-  /** The brands behind that count. Not shown, but the search finds them. */
+  /** Also covered. Not shown on the card, but the search finds them. */
   hiddenBrands?: string[];
   /** 1128 x 708px: three times the size it has on the card. */
   image: StaticImageData;
@@ -36,7 +34,6 @@ export const products: Product[] = [
       "OEM components for marine propulsion and drivelines: marine engines, gearboxes, propulsion systems, engine components, cooling, fuel systems, steering, hydraulic parts, shafts, seals, and impellers.",
     parts: ["Marine Engines", "Gearboxes", "Propulsion", "Cooling", "Shafts", "Seals", "Impellers"],
     brands: ["ZF Marine", "MTU", "Volvo Penta", "Cummins Marine", "Doosan", "Yanmar", "Caterpillar Marine", "MAN Marine"],
-    moreBrands: 1,
     image: marinePropulsion,
   },
   {
@@ -73,7 +70,6 @@ export const products: Product[] = [
       "Heavy-duty truck engine, transmission, gearbox, differential, axle, clutch, steering, and cooling components.",
     parts: ["Truck Engines", "Transmission", "Gearbox", "Differential", "Steering", "Cooling", "Electrical", "Lighting"],
     brands: ["MAN", "Mercedes-Benz", "Volvo Trucks", "Scania", "DAF", "Iveco", "Isuzu", "Hino"],
-    moreBrands: 6,
     hiddenBrands: ["Fuso", "Ashok Leyland", "Tata", "Sinotruk HOWO", "FAW", "Dongfeng"],
     image: transmission,
   },
@@ -84,7 +80,6 @@ export const products: Product[] = [
       "Full range of replacement components for Japanese passenger cars, utility SUVs, and commercial pickups: brakes, engine components, suspension, steering, cooling, electrical parts, filters, and gaskets.",
     parts: ["Engine Components", "Brakes", "Suspension", "Steering", "Electrical", "Filters", "Gaskets"],
     brands: ["Toyota", "Nissan", "Honda", "Mazda", "Mitsubishi", "Suzuki", "Isuzu", "Subaru"],
-    moreBrands: 2,
     hiddenBrands: ["Lexus", "Infiniti"],
     image: japaneseVehicle,
   },
@@ -104,7 +99,6 @@ export const products: Product[] = [
       "Internal drivetrain components for complete motor overhaul: cylinder block, cylinder head, liners, pistons, piston rings, rods, crankshaft, camshaft, and bearings.",
     parts: ["Cylinder Block", "Head", "Liners", "Pistons", "Rings", "Rods", "Crankshaft", "Camshaft", "Bearings"],
     brands: ["Caterpillar", "Cummins", "Perkins", "Deutz", "Detroit Diesel", "Volvo", "Scania", "MAN"],
-    moreBrands: 1,
     hiddenBrands: ["Mercedes-Benz"],
     image: cylinderBlock,
   },
@@ -115,7 +109,6 @@ export const products: Product[] = [
       "High pressure fuel systems and turbocharging parts: injectors, pumps, turbochargers, intercoolers, radiators, thermostats, sensors, filters, gasket kits, and seal kits.",
     parts: ["Injectors", "Pumps", "Turbochargers", "Intercoolers", "Radiators", "Gaskets", "Seals", "Sensors"],
     brands: ["Caterpillar", "Cummins", "Perkins", "Deutz", "Detroit Diesel", "Volvo", "Scania", "MAN"],
-    moreBrands: 1,
     hiddenBrands: ["Mercedes-Benz"],
     image: inductionTurbo,
   },
@@ -126,7 +119,6 @@ export const products: Product[] = [
       "Heavy earthmover hydraulic parts and drive systems: hydraulic pumps, swing motors, travel motors, and final drives.",
     parts: ["Hydraulic Pumps", "Swing Motors", "Travel Motors", "Final Drives"],
     brands: ["Komatsu", "Caterpillar", "Hitachi", "Volvo", "Kobelco", "Hyundai", "Doosan", "JCB"],
-    moreBrands: 1,
     hiddenBrands: ["Sany"],
     image: excavatorHydraulic,
   },
@@ -137,7 +129,6 @@ export const products: Product[] = [
       "Ground engaging parts and wear-resistant machinery components: track rollers, sprockets, idlers, buckets, teeth, pins, bushings, and cylinders.",
     parts: ["Undercarriage", "Rollers", "Sprockets", "Idlers", "Buckets", "Teeth", "Pins", "Bushings", "Cylinders"],
     brands: ["Komatsu", "Caterpillar", "Hitachi", "Volvo", "Kobelco", "Hyundai", "Doosan", "JCB"],
-    moreBrands: 1,
     hiddenBrands: ["Sany"],
     image: excavatorUndercarriage,
   },

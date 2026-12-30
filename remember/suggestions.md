@@ -1,8 +1,8 @@
 # Suggestions
 
-Ideas that are not in the Figma design. Nothing here has been built. Tick the ones you want.
+Ideas that are not in the Figma design. Ticked ones are done.
 
-Last updated: 29 December 2026
+Last updated: 30 December 2026
 
 ## Most useful
 
@@ -13,7 +13,7 @@ Last updated: 29 December 2026
 
 ## Easier to read and use
 
-- [ ] **Larger text in the quote form on desktop.** Figma uses 8-10px; 12-14px is easier to read.
+- [x] **Larger text in the quote form on desktop.** Done on 30 December 2026: 44px fields with 14px text.
 - [ ] **Larger, darker small text on the catalog cards on desktop.** Figma uses 9-10px in pale grey for the labels, parts and brands.
 - [ ] **An "All" button in the catalog filters.** Now you press the selected category again to show everything.
 

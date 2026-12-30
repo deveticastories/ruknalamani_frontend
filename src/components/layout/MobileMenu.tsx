@@ -33,7 +33,7 @@ export function MobileMenu() {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!open}
-        className="absolute inset-x-0 top-full bg-gray-900 px-6 pt-2 pb-6"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto bg-gray-900 px-6 pt-2 pb-6"
       >
         <ul className="mb-4 font-heading text-base text-white">
           {mainNav.map(({ label, href }) => (

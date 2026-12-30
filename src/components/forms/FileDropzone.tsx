@@ -31,7 +31,7 @@ export function FileDropzone({ id, name }: { id: string; name: string }) {
   };
 
   return (
-    <div className="relative flex min-h-[103px] flex-col items-center justify-center rounded-[11.44px] border-[1.43px] border-dashed border-gray-300 bg-[#fcfdfd] px-4 py-5 text-center font-ui focus-within:border-red-600 hover:border-red-600 xl:py-[15px]">
+    <div className="relative flex min-h-[103px] flex-col items-center justify-center rounded-[11.44px] border-[1.43px] border-dashed border-gray-300 bg-[#fcfdfd] px-4 py-5 text-center font-ui focus-within:border-red-600 hover:border-red-600">
       <input
         type="file"
         id={id}
@@ -45,7 +45,7 @@ export function FileDropzone({ id, name }: { id: string; name: string }) {
       <span className="flex size-[34.3px] items-center justify-center rounded-[10px] bg-red-50 text-red-600">
         <Upload aria-hidden className="size-[17.2px]" />
       </span>
-      <p className="mt-[6.6px] text-sm font-semibold text-gray-700 xl:text-[10.01px] xl:leading-[14.3px]">
+      <p className="mt-[6.6px] text-sm font-semibold text-gray-700">
         Drag &amp; Drop files here, or{" "}
         <span className="font-bold text-red-600 underline underline-offset-2">
           browse
@@ -54,12 +54,12 @@ export function FileDropzone({ id, name }: { id: string; name: string }) {
       <p
         id={`${id}-status`}
         aria-live="polite"
-        className={`max-w-full text-xs break-words xl:text-[8.58px] xl:leading-[11.44px] ${
+        className={`max-w-full text-xs break-words ${
           problem
             ? "text-red-600"
             : fileNames.length > 0
               ? "text-gray-700"
-              : "text-gray-400"
+              : "text-gray-500"
         }`}
       >
         {problem ??

@@ -21,4 +21,6 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps linked sections clear of the sticky header. */
+  scroll-padding-top: 5rem;
 }

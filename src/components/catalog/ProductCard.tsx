@@ -12,7 +12,7 @@ const buttonStyles =
   "flex h-[37px] items-center justify-center rounded-xl text-xs font-bold text-white transition-colors";
 
 export function ProductCard({ product }: { product: Product }) {
-  const { title, description, parts, brands, moreBrands, image } = product;
+  const { title, description, parts, brands, image } = product;
   const category = inventory.find(({ id }) => id === product.category)!;
   const message = `Hello, I would like to enquire about ${title}.`;
 
@@ -67,11 +67,6 @@ export function ProductCard({ product }: { product: Product }) {
                 {brand}
               </li>
             ))}
-            {moreBrands && (
-              <li className="self-center font-medium leading-[14.5px] text-[#8496b0] xl:text-[#acbdd4]">
-                +{moreBrands} more
-              </li>
-            )}
           </ul>
 
           <div className="mt-auto pt-[30px]">
