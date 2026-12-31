@@ -10,9 +10,9 @@ type ContactItem = {
 export const emailUrl = "mailto:info@alamanitrading.ae";
 export const whatsappUrl = "https://wa.me/971569885371";
 
-/** Google's embed for the company's own listing, Rukn Al Amani General Trading LLC. */
+/** Google's embed for the office's business centre, Al Areej Business Center Muwaileh Br. */
 export const mapUrl =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.6!2d55.3752826!3d25.3341054!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5bcc6e166957%3A0x453167e0fea7a3ff!2sRukn%20Al%20Amani%20General%20Trading%20LLC!5e0!3m2!1sen!2sae";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.3!2d55.4440379!3d25.2930041!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5f9c71c8490f%3A0x7e715d5cce848f70!2sAl%20Areej%20Business%20Center%20Muwaileh%20Br!5e0!3m2!1sen!2sae";
 
 // TODO: the company's Google Maps listing shows a different phone number and
 // closing time. See remember/missing-things.md.
@@ -20,7 +20,7 @@ export const contactItems: ContactItem[] = [
   {
     label: "Address",
     icon: MapPin,
-    text: "Grand Business Center, Bukhatir Tower, Al Majaz 3, Sharjah, UAE",
+    text: "Areej Business Center Branch 1, Al Reem Office Building, Office 605-79, Muwailah Commercial, Sharjah, UAE",
   },
   {
     label: "Phone",
