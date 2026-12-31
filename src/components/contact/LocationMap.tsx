@@ -13,7 +13,7 @@ export function LocationMap() {
         <ContactHeading id="map-title" label="Location" title="Where To Find Us" />
         <iframe
           src={mapUrl}
-          title="Google map showing Rukn Al Amani General Trading LLC, Bukhatir Tower, Al Majaz 3, Sharjah"
+          title="Google map showing Areej Business Center Branch 1, Muwailah Commercial, Sharjah"
           loading="lazy"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"

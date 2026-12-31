@@ -2,14 +2,15 @@
 
 Things the website still needs. Tick a box when it is done: `[x]`.
 
-Last updated: 30 December 2026
+Last updated: 31 December 2026
 
 ## Must be done before the site goes live
 
 - [ ] **Quote form does not send anything.** Decide where requests go (for example info@alamanitrading.ae). Until then, visitors see a "your request has not been sent" notice.
   File: `src/components/forms/QuoteForm.tsx`
 - [x] **FAQ "Where is Al Amani Trading located?"** Now links to the map on the Contact page.
-- [x] **Office address and map.** Decided 30 December 2026: both show the building on the company's Google Maps listing, Grand Business Center, Bukhatir Tower, Al Majaz 3, Sharjah, UAE. The old Al Reem Bldg office address is not used. The listing also gives Office No 3, 1st floor, which is left out.
+- [x] **Office address and map.** Changed 31 December 2026: Areej Business Center Branch 1, Al Reem Office Building, Office 605-79, Muwailah Commercial, Sharjah, UAE. The map shows Google's listing "Al Areej Business Center Muwaileh Br".
+- [ ] **Google Maps listing.** The company's own listing still shows the old address (Bukhatir Tower, Al Majaz 3). Update it to match the website.
 - [ ] **Which phone number and hours are right?** The website and Google Maps disagree:
   - Website: +971 56 988 5371. Closes 6 PM.
   - Google Maps: +971 56 989 9711. Closes 8 PM (checked 29 December 2026).
